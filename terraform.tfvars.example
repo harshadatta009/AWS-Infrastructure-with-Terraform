@@ -1,0 +1,42 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Copy this file to terraform.tfvars and fill in your values.
+# NEVER commit terraform.tfvars to source control — it may contain secrets.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── General ──────────────────────────────────────────────────────────────────
+aws_region   = "us-east-1"
+project_name = "myapp"
+environment  = "dev"   # dev | staging | prod
+
+# ── Networking ───────────────────────────────────────────────────────────────
+vpc_cidr             = "10.0.0.0/16"
+public_subnet_cidrs  = ["10.0.1.0/24", "10.0.2.0/24"]
+private_subnet_cidrs = ["10.0.3.0/24", "10.0.4.0/24"]
+intra_subnet_cidrs   = ["10.0.5.0/24", "10.0.6.0/24"]
+
+# ── Compute (EC2 / ASG) ───────────────────────────────────────────────────────
+instance_type        = "t3.micro"
+asg_min_size         = 1
+asg_max_size         = 3
+asg_desired_capacity = 2
+
+# ── Database (RDS) ────────────────────────────────────────────────────────────
+db_engine         = "postgres"      # postgres | mysql
+db_name           = "appdb"
+db_username       = "dbadmin"       # Replace with a secure username
+db_password       = "Ch@ngeMe123!"  # Replace with a strong password — use Secrets Manager in prod
+db_instance_class = "db.t3.micro"
+db_multi_az       = false           # Set true for production
+
+# ── EKS ───────────────────────────────────────────────────────────────────────
+eks_cluster_version     = "1.29"
+eks_node_instance_types = ["t3.medium"]
+eks_node_min_size       = 1
+eks_node_max_size       = 5
+eks_node_desired_size   = 2
+eks_node_disk_size      = 50
+
+# ── IAM ───────────────────────────────────────────────────────────────────────
+# Optional: additional IAM user/role ARNs to grant EKS admin access
+additional_admin_arns = []
+# additional_admin_arns = ["arn:aws:iam::123456789012:user/devops-engineer"]
